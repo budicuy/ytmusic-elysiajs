@@ -9,7 +9,7 @@ import { playlistRoutes } from "./routes/playlists";
 import { searchRoutes } from "./routes/search";
 import { songRoutes } from "./routes/songs";
 
-const app = new Elysia()
+const app = new Elysia({ aot: false })
   .use(cors())
   .use(
     swagger({
