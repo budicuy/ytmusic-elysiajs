@@ -17,5 +17,5 @@
     "typeRoots": ["./node_modules/@types"],
     "types": ["bun", "node"]
   },
-  "include": ["src/**/*", "test/**/*"]
+  "include": ["src/**/*", "test/**/*", "api/**/*"]
 }
