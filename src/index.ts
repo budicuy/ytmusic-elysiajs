@@ -37,7 +37,9 @@ const app = new Elysia()
     })
   )
   .onError(({ code, error, set }) => {
-    console.error(`[Error] ${code}:`, error);
+    if (code !== "NOT_FOUND" && code !== "VALIDATION") {
+      console.error(`[Error] ${code}:`, error);
+    }
     if (code === "NOT_FOUND") {
       set.status = 404;
       return {
@@ -77,14 +79,17 @@ const app = new Elysia()
       .use(playlistRoutes)
       .use(exploreRoutes)
       .use(homeRoutes)
-  )
-  .listen(3000);
+  );
 
-console.log(
-  `🦊 Elysia YouTube Music API is running at http://${app.server?.hostname}:${app.server?.port}`
-);
-console.log(
-  `📚 Swagger documentation available at http://${app.server?.hostname}:${app.server?.port}/swagger`
-);
+if (!process.env.VERCEL && process.env.NODE_ENV !== "test") {
+  const port = process.env.PORT || 3000;
+  app.listen(port);
+  console.log(
+    `🦊 Elysia YouTube Music API is running at http://${app.server?.hostname || "localhost"}:${app.server?.port || port}`
+  );
+  console.log(
+    `📚 Swagger documentation available at http://${app.server?.hostname || "localhost"}:${app.server?.port || port}/swagger`
+  );
+}
 
 export default app;
